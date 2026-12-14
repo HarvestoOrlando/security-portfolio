@@ -1,6 +1,6 @@
 # evm-decompiler — a Claude Code skill for auditing unverified contracts
 
-A custom [Claude Code](https://claude.com/claude-code) skill I built to reverse-engineer
+A custom [Claude Code](https://claude.ai/referral/PFGhz1t0TA) skill I built to reverse-engineer
 **unverified** EVM contracts (bytecode only, no source) into the two facts a fund-safety
 audit actually needs — with **measured, high-confidence accuracy**, not best-effort
 decompilation:
