@@ -164,6 +164,7 @@ Submitted and confirmed as duplicates across an active bug bounty program (ident
 - Class: Oracle Manipulation / Fixed Price · Chain: Ethereum
 - Impact: A collateral oracle that doesn't track live price lets a devalued deposit be exchanged at full value against the protocol's healthy reserve.
 - Status: Responsibly disclosed to the team (Aug 2026).
+- PoC: [`poc/vetro-fixed-oracle`](poc/vetro-fixed-oracle) — Foundry mainnet-fork test (`[PASS]`) pinned to the block range where the finding was confirmed live, extracting 0.1997 WBTC from the Treasury's healthy reserve.
 
 ### 🟡 Medium (Selected)
 
