@@ -105,11 +105,13 @@ Submitted and confirmed as duplicates across an active bug bounty program (ident
 - Protocol: Xpert Finance
 - Class: Oracle Manipulation · Chain: Base
 - Impact: An unvalidated price feed let borrowing happen against an outdated price, draining the lending market in a single transaction.
+- PoC: [`poc/xpert-finance`](poc/xpert-finance) — Foundry Base mainnet-fork test (`[PASS]`), pinned to the day this was found live, extracting a $458.59 shortfall against real market liquidity.
 
 **First Depositor Share Inflation Attack**
 - Protocol: Xpert Finance
 - Class: Math Precision (ERC4626 Inflation) · Chain: Base
 - Impact: Absence of a minimum-liquidity safeguard let an early depositor manipulate share pricing and claim later depositors' principal.
+- PoC: [`poc/xpert-finance`](poc/xpert-finance) — Foundry Base mainnet-fork test (`[PASS]`), pinned to the real on-chain moment the market's first deposit window was open, showing 100% theft of a victim deposit.
 
 **Permanent Liquidation DoS via Division-by-Zero**
 - Class: Math Precision / DoS · Chain: Ethereum
