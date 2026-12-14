@@ -1,0 +1,38 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/POC_CodelessAggregatorStrand.t.sol:POC_CodelessAggregatorStrand
+[PASS] test_ethStrandedAtCodelessAggregator() (gas: 42658)
+Logs:
+  ETH sent 1000000000000000000
+  aggregator balance before 30706542584267354182
+  aggregator balance after  31706542584267354182
+  intended recipient received 0
+
+Traces:
+  [45458] POC_CodelessAggregatorStrand::test_ethStrandedAtCodelessAggregator()
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] intendedRecipient: [0x6431E8152c88aE8895989EF79ba368455c5D5a79]
+    ├─ [0] VM::label(intendedRecipient: [0x6431E8152c88aE8895989EF79ba368455c5D5a79], "intendedRecipient")
+    │   └─ ← [Return]
+    ├─ [0] VM::deal(POC_CodelessAggregatorStrand: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [17360] 0xD37BbE5744D730a1d98d8DC97c42F0Ca46aD7146::transferOutAndCall{value: 1000000000000000000}(0xe93685f3bBA03016F02bD1828BaDD6195988D950, 0x0000000000000000000000000000000000000000, intendedRecipient: [0x6431E8152c88aE8895989EF79ba368455c5D5a79], 0, "poc")
+    │   ├─ [0] 0xe93685f3bBA03016F02bD1828BaDD6195988D950::swapOut{value: 1000000000000000000}(0x0000000000000000000000000000000000000000, intendedRecipient: [0x6431E8152c88aE8895989EF79ba368455c5D5a79], 0)
+    │   │   └─ ← [Stop]
+    │   ├─  emit topic 0: 0x8e5841bcd195b858d53b38bcf91b38d47f3bc800469b6812d35451ab619c6f6c
+    │   │        topic 1: 0x0000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e1496
+    │   │           data: 0x000000000000000000000000e93685f3bba03016f02bd1828badd6195988d9500000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006431e8152c88ae8895989ef79ba368455c5d5a79000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000003706f630000000000000000000000000000000000000000000000000000000000
+    │   └─ ← [Stop]
+    ├─ [0] console::log("ETH sent", 1000000000000000000 [1e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("aggregator balance before", 30706542584267354182 [3.07e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("aggregator balance after ", 31706542584267354182 [3.17e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("intended recipient received", 0) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.34s (997.82ms CPU time)
+
+Ran 1 test suite in 2.77s (2.34s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

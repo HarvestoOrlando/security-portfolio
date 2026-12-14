@@ -154,12 +154,14 @@ Submitted and confirmed as duplicates across an active bug bounty program (ident
 - Class: Access Control / Authorization Bypass · Chain: Ethereum
 - Impact: A verification gap in a router function let an unrelated contract act against a victim's full token balance without consent, destroying funds with no attacker benefit.
 - Status: Responsibly disclosed to the team (Aug 2026).
+- PoC: [`poc/thorchain-router`](poc/thorchain-router) — Foundry mainnet-fork test (`[PASS]`) draining four real, currently-held token balances with zero consent.
 
 **Codeless Address Accepted as a Successful External Call**
 - Protocol: THORChain
 - Class: Access Control / Unchecked External Call · Chain: Ethereum
 - Impact: A swap-output path can mistake a failed external call for a successful one, stranding the swap's funds instead of completing the trade.
 - Status: Responsibly disclosed to the team (Aug 2026).
+- PoC: [`poc/thorchain-router`](poc/thorchain-router) — Foundry mainnet-fork test (`[PASS]`); the codeless address already holds 30.7 real ETH, independent evidence the bug has fired in production.
 
 **Fixed-Price Oracle Enables Cross-Collateral Reserve Drain**
 - Protocol: Vetro Protocol
