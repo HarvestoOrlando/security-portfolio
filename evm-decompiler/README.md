@@ -1,8 +1,9 @@
-# evm-decompiler — unverified-contract security analyzer
+# evm-decompiler — a Claude Code skill for auditing unverified contracts
 
-Reverse-engineers an **unverified** EVM contract (bytecode only, no source) into the
-two facts a fund-safety audit actually needs — with **measured, high-confidence
-accuracy** rather than best-effort decompilation:
+A custom [Claude Code](https://claude.com/claude-code) skill I built to reverse-engineer
+**unverified** EVM contracts (bytecode only, no source) into the two facts a fund-safety
+audit actually needs — with **measured, high-confidence accuracy**, not best-effort
+decompilation:
 
 1. **Access** — per external function: permissionless, or gated by what (owner /
    governor / minter / role)?
@@ -11,40 +12,55 @@ accuracy** rather than best-effort decompilation:
 A permissionless function that moves funds out, reachable with no auth gate, is the
 whole game.
 
-## Why "measured accuracy"
-Most decompilers hand you best-effort Solidity and let you trust it. This one tracks
-how often it is actually right, three ways, every run:
+> Packaged as a Claude Code skill: [`SKILL.md`](SKILL.md) defines the workflow and the
+> rules the agent must follow; a **standalone Python analyzer core** does the
+> deterministic work; Claude handles only the final guided reconstruction. The skill is
+> built so the AI layer can never quietly overstate what it knows.
 
-- **Dynamic observation (primary).** `eth_call` from an unprivileged sender and read
-  the revert reason — an auth string ("not the owner", "!minter", "AccessControl:")
-  means GATED; a value/param revert or success means the auth prologue passed, i.e. a
-  permissionless candidate. Fund-flow is confirmed by simulating the call and watching
-  real Transfers. Watching execution beats interpreting bytecode.
-- **Static ensemble (cross-check).** Heimdall + an opcode-pattern pass
+## How it's built (the discipline is the product)
+
+Most "AI audited this" tooling hands you a confident answer and no measure of how often
+it's right. This skill is built the other way around — it measures itself, three ways:
+
+- **Dynamic observation — standalone, primary.** `eth_call` from an unprivileged sender
+  and read the revert reason: an auth string ("not the owner", "!minter",
+  "AccessControl:") means GATED; a value/param revert or success means the auth prologue
+  passed, i.e. a permissionless candidate. Fund-flow is confirmed by simulating the call
+  and watching real Transfers. Watching execution beats interpreting bytecode.
+- **Static ensemble — standalone, cross-check.** Heimdall + an opcode-pattern pass
   (CALLER→SLOAD→compare→revert; auth staticcalls; transfer selectors), optionally
   Dedaub/Panoramix. Engines agree → high confidence; disagree → escalate.
-- **Measured corpus (proof).** `validate_corpus.py` runs the analyzer against verified
-  contracts with their source hidden and scores its verdicts against the real source.
-  Claims below ~99% measured accuracy are downgraded to **"unknown"** rather than
-  emitted wrong — a false "permissionless" is more dangerous than an honest "I can't
-  tell."
+- **Measured corpus — standalone, proof.** `validate_corpus.py` runs the analyzer
+  against verified contracts with their source hidden and scores its verdicts against
+  the real source. Claims below ~99% measured accuracy are downgraded to **"unknown"**
+  rather than emitted wrong.
+- **Guided reconstruction — the Claude layer.** Only for the target path, the agent
+  reads the decompiler output + the pathway verdicts and reconstructs the function
+  readably, tagging every inferred name/type as `inferred:` — never presenting a guess
+  as certain.
 
-## Scripts
-- `decompile.py` — snapshots live bytecode, runs Heimdall (`abi.json` +
-  `decompiled.sol`), supplements unresolved selectors from 4byte.directory.
+The rule that runs through all of it: a false "this is permissionless" is more dangerous
+than an honest "I can't tell" — so the skill is built to prefer the honest one.
+
+## Files
+- [`SKILL.md`](SKILL.md) — the Claude Code skill definition (workflow + rules the agent follows).
+- `decompile.py` — snapshots live bytecode, runs Heimdall (`abi.json` + `decompiled.sol`),
+  supplements unresolved selectors from 4byte.directory.
 - `pathway_probe.py` — per-function access + fund-flow verdicts (`pathways.json`).
 - `validate_corpus.py` — the self-scoring accuracy harness.
 - `batch_scan.py` — score a whole deployer's unverified contracts for permissionless
   fund-movers.
 
-## Setup
+## Running the analyzer core (standalone, no agent required)
     pip install evmdasm
     cargo install heimdall          # or via bifrost
     export ETHERSCAN_KEY=your_key   # required for source/verification checks
 
-## Usage
     python decompile.py <addr> --rpc <rpc> --out <dir> [--chain <label>] [--verified-check <etherscan-style-api>]
     python pathway_probe.py <addr> --rpc <rpc> --out <dir>
+
+Inside Claude Code the skill wraps these steps and adds the guided reconstruction and
+reporting on top.
 
 ## Design rules
 - Reconstruction is a hypothesis; the chain and a fork decide. Confirm any drain with a
