@@ -40,11 +40,11 @@ set: a different exchange, a different chain, your own research export.
 ## Usage
 
 ```powershell
-python poison_detector.py --baseline-dir poison_research --candidates 0xSOME_ADDRESS
+python poison_detector.py --baseline-dir baseline --candidates 0xSOME_ADDRESS
 ```
 
 ```powershell
-python poison_detector.py --baseline-dir poison_research --candidates path\to\addresses.txt --json
+python poison_detector.py --baseline-dir baseline --candidates path\to\addresses.txt --json
 ```
 
 | Flag | Meaning |
@@ -54,19 +54,19 @@ python poison_detector.py --baseline-dir poison_research --candidates path\to\ad
 | `--min-match` | Minimum prefix/suffix hex-char match to flag (default 4) |
 | `--json` | Emit JSON instead of plain text |
 
-## Dataset: `poison_research/`
+## Baseline data
 
-35 CSVs of real on-chain sender addresses to major CEX hot wallets on
-Ethereum and Base, pulled via Dune (`ethereum.transactions`,
-`base.transactions`, `erc20_ethereum.evt_transfer`, `erc20_base.evt_transfer`).
-Each file is named `<exchange>_<chain>_<asset>.csv` (e.g.
-`gateio_base_USDC.csv` = top senders of USDC, on Base, to Gate.io's hot
-wallet). Files suffixed `_24h` are a fresh last-24-hours pull rather than the
-original top-100-all-time pull.
+The detector takes a **user-supplied** baseline: a folder of CSVs holding the
+legitimate addresses you want to protect against impersonation — for example
+the public hot-wallet addresses of the exchanges or counterparties you pay
+regularly, or your own treasury/payee list. One address per line, quoted, no
+header.
 
-This dataset exists to **build and test the detector above** — it is not a
-targeting or outreach list, and the addresses in it have not been contacted
-or acted on in any way.
+The detector was built and validated against a research set of real on-chain
+sender addresses (pulled via Dune across Ethereum and Base). That raw set is
+**intentionally not published here** — it consisted of third-party addresses,
+and republishing it as an aggregated list serves no purpose for users of the
+tool. Point `--baseline-dir` at your own legitimate-address set instead.
 
 ## Verified test cases
 
